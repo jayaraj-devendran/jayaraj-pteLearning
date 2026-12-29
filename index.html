@@ -323,7 +323,7 @@ var TUTORIALS=[
  {title:"Listening: Smart Notes",mins:6,slides:[["Keywords only","Write nouns, verbs and numbers. Full sentences are too slow and you will miss the next point."],["Predict the blank","In Fill in the Blanks, guess the word type before the audio reaches it."],["Dictation marks","In Write From Dictation every word counts — including 'the', 'a' and 'of'. Type them all."]]},
  {title:"Voice Pitch & Fluency",mins:4,slides:[["Natural pitch range","A varied pitch sounds confident. Monotone speech can lower pronunciation scores."],["Pace yourself","Aim for a steady pace — not rushed, not dragging. Short pauses at commas are natural."],["Practise on this site","Open Voice Pitch Analysis, read a passage aloud, and watch your pitch, volume and pauses live."]]}];
 /* ============ app state & navigation ============ */
-var NAV=[["dashboard","🏠","Dashboard"],["practice","📝","Practice Test"],["mock","🏁","Mock Test"],["prediction","🔮","Prediction File"],["tutorials","🎬","Video Tutorials"],["important","⭐","Important Questions"],["voice","🎙️","Voice Pitch Analysis"]];
+var NAV=[["dashboard","🏠","Dashboard"],["practice","📝","Practice Test"],["mock","🏁","Mock Test"],["prediction","🔮","Prediction File"],["tutorials","🎬","Video Tutorials"],["important","⭐","Important Questions"],["voice","🎙️","Voice Pitch Analysis"],["guide","📘","PTE Guide"]];
 var view="dashboard",session=null,timerInt=null,recState=null,pitchState=null;
 var impFilter={skill:"All",type:"All",q:""};
 function go(v){view=v;session=null;clearInterval(timerInt);stopSpeak();stopPitch();render()}
@@ -340,7 +340,14 @@ function render(){renderNav();var app=$("#app");if(session){app.innerHTML=sessio
  else if(view==="tutorials")app.innerHTML=tutorialsHTML();
  else if(view==="important")app.innerHTML=importantHTML();
  else if(view==="voice")app.innerHTML=voiceHTML();
+ else if(view==="guide")app.innerHTML=guideHTML();
  window.scrollTo(0,0)}
+
+function guideHTML(){var h=header("📘 PTE Core Detailed Guide","Detailed guide from Language Academy PTE Core Full Course in 2 Hours video — all Speaking, Writing, Reading and Listening tasks, templates, timing, scoring tips and daily practice plan.");
+h+='<div class="card"><h2>Full guide download</h2><p style="line-height:1.6">Video: <a href="https://youtu.be/BqrV1FSjZ0o" target="_blank" rel="noopener">PTE Core Full Course in 2 Hours (2026) — Language Academy PTE</a> (2:00:02)</p><div class="row"><a class="btn amber" href="guides/PTE_Detailed_Guide_PTE_Core_Full_Course.pdf" target="_blank" rel="noopener">Open PDF Guide (13 pages)</a> <a class="btn secondary" href="guides/PTE_Detailed_Guide_PTE_Core_Full_Course.md" target="_blank" rel="noopener">Open Markdown Guide</a></div></div>';
+h+='<div class="grid c2"><div class="card"><h3>🗣️ Speaking</h3><p style="line-height:1.7">Read Aloud clarity, Repeat Sentence content, Describe Image + Respond to a Situation keyword templates (6–7 keywords), Answer Short Question fast answers.</p></div><div class="card"><h3>✍️ Writing</h3><p style="line-height:1.7">Summarize Written Text 25–50 words, Email 50–120 words addressing all 3 bullet points, firstly / also / furthermore structure, proofread.</p></div><div class="card"><h3>📖 Reading</h3><p style="line-height:1.7">Both Fill in the Blanks types first, grammar rules, Reorder pair method, MCQ fast — maximum 1 minute.</p></div><div class="card"><h3>🎧 Listening</h3><p style="line-height:1.7">Summarize Spoken Text 20–30 words, Listening Blanks, Highlight Incorrect Words, Write From Dictation extra-words method. Protect time for dictation.</p></div></div>';
+h+='<div class="card"><h3>Daily practice plan from video</h3><p style="line-height:1.8">15 Read Aloud · 30 Repeat Sentence · 1–2 Emails · 20 Reading &amp; Writing Blanks · 20 Reading Blanks · 5–10 Reorder · 2 Summarize Spoken Text · 10 Listening Blanks · 5 Highlight Incorrect Words · 30 Write From Dictation. Full mock every 5–6 days, at least 3–4 mocks before test.</p></div>';
+return h}
 function dashboardHTML(){var skills=["Speaking","Writing","Reading","Listening"];var icons={Speaking:"🗣️",Writing:"✍️",Reading:"📖",Listening:"🎧"};
  var totalDone=BANK.filter(function(q){return store.done[q.id]}).length;var avg=store.attempts?Math.round(store.scoreSum/store.attempts):0;
  var mockDone=Object.keys(store.mock).filter(function(k){return store.mock[k].status==="done"}).length;
